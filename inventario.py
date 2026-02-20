@@ -15,7 +15,7 @@ class Inventario:
         except PermissionError:
             print("Error: No tienes permiso para escribir en el archivo.")
         except Exception as e:
-            print(f"Error al guardar: {e}")
+            print("Error al guardar: " + str(e))
 
     def cargar_desde_archivo(self):
         try:
@@ -25,52 +25,52 @@ class Inventario:
                     if linea.strip():
                         datos = linea.strip().split(",")
                         if len(datos) == 4:
-                            id = int(datos[0])
+                            id_prod = int(datos[0])
                             nombre = datos[1]
                             cantidad = int(datos[2])
                             precio = float(datos[3])
-                            producto = Producto(id, nombre, cantidad, precio)
+                            producto = Producto(id_prod, nombre, cantidad, precio)
                             self.productos.append(producto)
-            print(f"Se cargaron {len(self.productos)} productos del archivo.")
+            print("Se cargaron " + str(len(self.productos)) + " productos del archivo.")
         except FileNotFoundError:
-            print("Archivo no encontrado. Se creará uno nuevo al guardar.")
+            print("Archivo no encontrado. Se creara uno nuevo al guardar.")
         except PermissionError:
             print("Error: No tienes permiso para leer el archivo.")
         except ValueError:
             print("Error: El archivo tiene datos corruptos.")
         except Exception as e:
-            print(f"Error al cargar: {e}")
+            print("Error al cargar: " + str(e))
 
-    def añadir_producto(self, producto):
+    def anadir_producto(self, producto):
         for p in self.productos:
             if p.get_id() == producto.get_id():
                 print("Error: ID ya existe")
                 return
         self.productos.append(producto)
-        print("Producto añadido")
+        print("Producto anadido")
         self.guardar_en_archivo()
 
-    def eliminar_producto(self, id):
+    def eliminar_producto(self, id_prod):
         for p in self.productos:
-            if p.get_id() == id:
+            if p.get_id() == id_prod:
                 self.productos.remove(p)
                 print("Producto eliminado")
                 self.guardar_en_archivo()
                 return
         print("Producto no encontrado")
 
-    def actualizar_cantidad(self, id, nueva_cantidad):
+    def actualizar_cantidad(self, id_prod, nueva_cantidad):
         for p in self.productos:
-            if p.get_id() == id:
+            if p.get_id() == id_prod:
                 p.set_cantidad(nueva_cantidad)
                 print("Cantidad actualizada")
                 self.guardar_en_archivo()
                 return
         print("Producto no encontrado")
 
-    def actualizar_precio(self, id, nuevo_precio):
+    def actualizar_precio(self, id_prod, nuevo_precio):
         for p in self.productos:
-            if p.get_id() == id:
+            if p.get_id() == id_prod:
                 p.set_precio(nuevo_precio)
                 print("Precio actualizado")
                 self.guardar_en_archivo()
@@ -91,7 +91,7 @@ class Inventario:
 
     def mostrar_todos(self):
         if not self.productos:
-            print("Inventario vacío")
+            print("Inventario vacio")
         else:
             print("Productos:")
             for p in self.productos:
