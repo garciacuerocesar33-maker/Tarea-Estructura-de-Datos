@@ -25,3 +25,6 @@ class Producto:
 
     def __str__(self):
         return f"ID: {self.id}, Nombre: {self.nombre}, Cantidad: {self.cantidad}, Precio: ${self.precio}"
+
+    def to_string(self):
+        return f"{self.id},{self.nombre},{self.cantidad},{self.precio}"
